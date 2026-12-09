@@ -20,6 +20,8 @@ esphome compile config/<configuration-file>.yaml
 
 Record the exact ESPHome version, external components, and build dependencies for each published firmware release. If a configuration uses external components, make their exact source and version or commit available alongside the release.
 
+ESPHome version used for compilation: 2024.12.0
+
 ## License
 
 The ESPHome C++ runtime is distributed under GPL-3.0. See the [ESPHome license](https://github.com/esphome/esphome/blob/dev/LICENSE) and the [GNU GPLv3 text](https://www.gnu.org/licenses/gpl-3.0.html). Check and document the licenses of any additional components included in a firmware build.
