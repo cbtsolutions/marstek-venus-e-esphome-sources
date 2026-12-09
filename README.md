@@ -1,27 +1,35 @@
-# Marstek Venus E ESPHome configurations
+# Marstek Venus E ESPHome Configurations
 
-ESPHome configurations and build instructions for firmware developed for Marstek Venus E hardware.
+ESPHome configurations and build instructions for firmware developed for Marstek Venus E hardware. This project is independent and is not affiliated with or endorsed by Marstek or ESPHome.
 
 ## Configurations
 
-The `config/` directory contains the YAML templates provided for Venus 2, Venus 3 and Venus D, with Ethernet variants where supplied.
+The standard, non-Ethernet Marstek Venus E 3.0 module uses:
 
-## Secrets
+- [`config/marstek3-template.yaml`](config/marstek3-template.yaml)
 
-The configurations refer to three values in an ESPHome `secrets.yaml` file: `api_encryption_key`, `ota_password` and `ap_password`. Create that file locally and provide your own values before compiling. Do not commit `secrets.yaml` or publish installation-specific credentials.
+Other templates are included for Venus 2, Venus 3 Ethernet, and Venus D hardware.
 
-## Build
+## Build the Standard Venus E 3.0 Firmware
 
-Use the ESPHome version and build environment used for the firmware release you are documenting. From the directory containing the chosen configuration, compile with:
+The reported ESPHome version used to compile the standard Venus E 3.0 firmware is **2024.12.0**.
+
+From the repository root, install that version and compile the configuration:
 
 ```sh
-esphome compile config/<configuration-file>.yaml
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "esphome==2024.12.0"
+esphome compile config/marstek3-template.yaml
 ```
 
-Record the exact ESPHome version, external components, and build dependencies for each published firmware release. If a configuration uses external components, make their exact source and version or commit available alongside the release.
+The configuration uses secrets for installation-specific values. Create a local `config/secrets.yaml` containing the values required by the selected YAML file. Use your own API encryption key and access point password. Do not commit `secrets.yaml` or publish installation-specific credentials.
 
-ESPHome version used for compilation: 2024.12.0
+## License Information
 
-## License
+The ESPHome C++ runtime compiled into the firmware is distributed under the GNU General Public License version 3 (GPL-3.0). The ESPHome project license identifies its Python code and other parts as MIT-licensed.
 
-The ESPHome C++ runtime is distributed under GPL-3.0. See the [ESPHome license](https://github.com/esphome/esphome/blob/dev/LICENSE) and the [GNU GPLv3 text](https://www.gnu.org/licenses/gpl-3.0.html). Check and document the licenses of any additional components included in a firmware build.
+- [ESPHome source and license for version 2024.12.0](https://github.com/esphome/esphome/tree/2024.12.0)
+- [GNU GPL version 3 text](https://www.gnu.org/licenses/gpl-3.0.html)
+
+Check the license terms of any additional software included in a firmware build.
